@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Duke — Fintech & Algorithmic Trading Software Engineer</title>
+    <style>
+        /* --- CORE CYBER VARIABLES & GLOBAL STYLES --- */
+        :root {
+            --bg-dark: #0a0c10;
+            --bg-card: #121620;
+            --accent-cyan: #4facfe;
+            --accent-blue: #00f2fe;
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+            --terminal-green: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- STYLED INTERACTION UTILITIES --- */
+        .bank-input {
+            width: 100%;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 1rem;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .bank-input:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        /* --- CORE NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            background-color: rgba(10, 12, 16, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* --- CONTACT WRAPPER SECTION --- */
+        .contact-container {
+            max-width: 1100px;
+            margin: auto;
+            width: 100%;
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        @media (max-width: 850px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding-top: 2rem;
+            }
+        }
+
+        /* Pulse Indicator dot for network status */
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--terminal-green);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--terminal-green);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        /* --- FOOTER AT THE BOTTOM --- */
+        footer {
+            padding: 2.5rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">DUKE</a>
+        <ul class="nav-links">
+            <li><a href="index.html">← BACK TO HOME</a></li>
+        </ul>
+    </nav>
+
+    <main style="flex: 1; display: flex; align-items: center;">
+        <section class="contact-container">
+            
+            <div style="background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.03); padding: 2.5rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                <h3 style="font-size: 1.3rem; margin-bottom: 1.5rem; font-weight: 700; background: linear-gradient(45deg, var(--accent-cyan), var(--accent-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Direct Communications
+                </h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 2rem;">
+                    <div>
+                        <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--accent-cyan); font-weight: bold; letter-spacing: 1px; margin-bottom: 0.3rem;">
+                            Official Email
+                        </div>
+                        <a href="mailto:dukeukpong@gmail.com" style="color: #fff; text-decoration: none; font-size: 1.05rem; font-family: monospace; font-weight: 600; transition: color 0.2s;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='#fff'">
+                            dukeukpong@gmail.com
+                        </a>
+                    </div>
+
+                    <div>
+                        <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--accent-cyan); font-weight: bold; letter-spacing: 1px; margin-bottom: 0.3rem;">
+                            Direct Line
+                        </div>
+                        <a href="tel:09163218765" style="color: #fff; text-decoration: none; font-size: 1.05rem; font-family: monospace; font-weight: 600; transition: color 0.2s;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='#fff'">
+                            091 632 18765
+                        </a>
+                    </div>
+
+                    <div>
+                        <div style="font-size: 0.75rem; text-transform: uppercase; color: #10b981; font-weight: bold; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                            WhatsApp DM Gateway
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+                            
+                            <a href="https://wa.link/11pbf1" target="_blank" style="display: block; width: 110px; height: 110px; padding: 6px; background: #ffffff; border-radius: 12px; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 20px rgba(16, 185, 129, 0.5)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 0 15px rgba(16, 185, 129, 0.1)'">
+                                <img src="wa.link_11pbf1 (1).png" alt="Scan QR Code to chat with Duke" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                            </a>
+
+                            <div style="flex: 1; min-width: 160px;">
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.6rem; line-height: 1.4;">
+                                    Scan the custom QR module or tap below to route message structures straight to my personal workspace thread.
+                                </p>
+                                <a href="https://wa.link/11pbf1" target="_blank" style="display: inline-block; padding: 0.6rem 1rem; font-size: 0.8rem; border: 1px solid #10b981; color: #10b981; text-align: center; border-radius: 6px; font-weight: 700; text-decoration: none; width: 100%; transition: background 0.2s;" onmouseover="this.style.background='rgba(16, 185, 129, 0.08)'" onmouseout="this.style.background='transparent'">
+                                    🟢 Tap to Open Chat ↗️
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--accent-cyan); font-weight: bold; letter-spacing: 1px; margin-bottom: 0.3rem;">
+                            HQ Operations
+                        </div>
+                        <div style="color: #ffffff; font-size: 1rem; font-weight: 600;">
+                            Calabar, Cross River State, Nigeria
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 0.6rem; color: #fff; font-size: 0.9rem; font-weight: 600;">
+                            <span class="pulse-dot"></span> Available for Engineering Shard Contracts
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <form onsubmit="handleContactSubmit(event)" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">
+                            Your Ident String (Name)
+                        </label>
+                        <input type="text" id="contact-name" class="bank-input" placeholder="e.g. Abasiubong" required>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">
+                            Network Address (Email)
+                        </label>
+                        <input type="email" id="contact-email" class="bank-input" placeholder="yourname@domain.com" required>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">
+                            Message Packet Payload
+                        </label>
+                        <textarea id="contact-msg" class="bank-input" rows="7" placeholder="Describe the system architecture specs or project proposal details..." required style="resize: none; font-family: inherit;"></textarea>
+                    </div>
+
+                    <button type="submit" style="width: 100%; padding: 1.1rem; background: linear-gradient(45deg, var(--accent-cyan), var(--accent-blue)); border: none; border-radius: 10px; color: #0a0c10; font-weight: 700; font-size: 1rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; text-transform: uppercase; letter-spacing: 1px;" onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 4px 15px rgba(0, 242, 254, 0.4)'" onmouseout="this.style.transform='none'; this.style.boxShadow='none'">
+                        Transmit Message Sequence
+                    </button>
+                </form>
+                
+                <div id="contact-status-log" style="font-family: monospace; font-size: 0.85rem; text-align: center; margin-top: 1.5rem; font-weight: 600;"></div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Duke. System Core Operational.</p>
+        <p>dukeukpong@gmail.com</p>
+    </footer>
+
+    <script>
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById("contact-name").value;
+            const logBox = document.getElementById("contact-status-log");
+            
+            // Simulating packet transmission over network sockets
+            logBox.style.color = "var(--accent-cyan)";
+            logBox.textContent = "Transmitting data handshake to core node...";
+            
+            setTimeout(() => {
+                logBox.style.color = "var(--terminal-green)";
+                logBox.textContent = `✔️ Sequence Confirmed! Thank you, ${name}. Message packet successfully routed.`;
+                
+                // Clear active string buffer parameters securely
+                document.getElementById("contact-name").value = "";
+                document.getElementById("contact-email").value = "";
+                document.getElementById("contact-msg").value = "";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

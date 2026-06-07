@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duke | Fintech & Algorithmic Trading Software Engineer</title>
+    <style>
+        /* --- GLOBAL STYLES & VARIABLES --- */
+        :root {
+            --bg-dark: #0a0c10;
+            --bg-card: #121620;
+            --accent-cyan: #4facfe;
+            --accent-blue: #00f2fe;
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+            --border-glow: rgba(79, 172, 254, 0.3);
+            --terminal-green: #39ff14;
+            --error-red: #ff5f56;
+            --warning-yellow: #ffbd2e;
+            --success-green: #27c93f;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 100px; /* Offset for fixed navigation */
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            background: rgba(10, 12, 16, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-blue));
+            text-decoration: none;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8rem 5% 4rem 5%;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1.2;
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--bg-dark);
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.6);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(79, 172, 254, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO VISUALS & TERMINAL --- */
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .image-container {
+            position: relative;
+            width: 350px;
+            height: 400px;
+            border-radius: 24px;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--accent-cyan), transparent, var(--accent-blue));
+            box-shadow: 0 0 40px var(--border-glow);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            background-color: #222;
+        }
+
+        .tech-terminal {
+            width: 100%;
+            max-width: 400px;
+            background-color: #05070b;
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .terminal-header {
+            background-color: #111622;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .dot-red { background-color: var(--error-red); }
+        .dot-yellow { background-color: var(--warning-yellow); }
+        .dot-green { background-color: var(--success-green); }
+
+        .terminal-title {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-family: monospace;
+            margin-left: auto;
+        }
+
+        .terminal-body {
+            padding: 1.2rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            min-height: 180px;
+        }
+
+        .terminal-line {
+            margin-bottom: 0.4rem;
+            white-space: pre-wrap;
+        }
+
+        .terminal-cmd {
+            color: var(--accent-cyan);
+        }
+
+        .terminal-success {
+            color: var(--terminal-green);
+        }
+
+        /* --- FLYER SHOWCASE SECTION --- */
+        .flyer-showcase {
+            padding: 4rem 5% 0 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-dark);
+        }
+
+        .flyer-container {
+            position: relative;
+            max-width: 1200px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 4px;
+            background: linear-gradient(90deg, rgba(79, 172, 254, 0.4), transparent, rgba(0, 242, 254, 0.4));
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        .flyer-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        .flyer-overlay-text {
+            position: absolute;
+            top: 1.5rem;
+            left: 2rem;
+            background: rgba(10, 12, 16, 0.75);
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent-blue);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .projects {
+            padding: 8rem 5% 4rem 5%;
+            background: linear-gradient(to bottom, var(--bg-dark), #0e121a);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+            letter-spacing: 1px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(79, 172, 254, 0.3);
+        }
+
+        .status-tag {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .status-tag.progress {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .status-tag.live {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tech {
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* NEW: Live MT5 Engine Widget */
+        .mt5-status-panel {
+            background: #06080c;
+            border: 1px solid rgba(57, 255, 20, 0.15);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+            color: var(--text-muted);
+        }
+
+        .status-value {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--terminal-green);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            box-shadow: 0 0 8px var(--terminal-green);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        /* NEW: Architecture Explorer Panel Layout */
+        .arch-display {
+            background: #07090e;
+            border: 1px solid rgba(79, 172, 254, 0.15);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+            display: none; /* Controlled via JS */
+        }
+
+        .arch-title {
+            color: var(--accent-cyan);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .arch-node-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-family: monospace;
+            color: #c4d1e6;
+        }
+
+        .project-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: auto;
+        }
+
+        .btn-project {
+            text-align: center;
+            padding: 0.6rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-project:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-cyan);
+        }
+
+        /* NEW: Trading Utility Calculator Component */
+        .utility-section {
+            max-width: 1200px;
+            margin: 4rem auto 0 auto;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, #111520, #080b11);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .utility-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .input-group input {
+            background-color: #06080c;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 0.8rem;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .calc-result-box {
+            background: rgba(79, 172, 254, 0.05);
+            border: 1px dashed var(--accent-cyan);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            margin-top: 0.2rem;
+            font-family: monospace;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                justify-content: center;
+                padding-top: 8rem;
+            }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-buttons { justify-content: center; }
+            .image-container { width: 300px; height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">DUKE</div>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span>
+        </label>
+        <ul class="nav-links">
+            <li><a href="#">HOME</a></li>
+            <li><a href="#projects">PROJECTS</a></li>
+            <li><a href="#bank-ecosystem">DUKE BANK</a></li>
+            <li><a href="javascript:void(0)" onclick="openAuthModal()" id="nav-auth-btn">PORTAL ACCESS</a></li>
+            <li><a href="mailto:contact@gmail.com">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ENGINEERING NEXT-GENERATION FINTECH & ALGORITHMIC TRADING SOLUTIONS.</h1>
+            <p>Hi, I'm Duke. A 200-Level Software Engineering student at the University of Calabar, operating as a Full-Stack Software Engineer and CEO specializing in high-performance web systems, automated forex EAs, and secure financial ecosystems.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">EXPLORE MY PROJECTS</a>
+                <a href="#bank-ecosystem" class="btn btn-secondary">TEST REAL BANK DEMO</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="image-container">
+                <img src="94783.jpeg" alt="Duke, CEO">
+            </div>
+
+            <div class="tech-terminal">
+                <div class="terminal-header">
+                    <div class="terminal-dot dot-red"></div>
+                    <div class="terminal-dot dot-yellow"></div>
+                    <div class="terminal-dot dot-green"></div>
+                    <div class="terminal-title">duke_core_kernel.sh</div>
+                </div>
+                <div class="terminal-body" id="terminal-output"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="flyer-showcase">
+        <div class="flyer-container">
+            <div class="flyer-overlay-text">OFFICIAL TRADING SYSTEMS PLATFORM</div>
+            <img src="banner_flyer.jpeg" alt="Duke Algorithmic Trading Flyer Ecosystem">
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2 class="section-title">FEATURED PROJECTS</h2>
+        <div class="project-grid">
+
+            <div class="project-card">
+                <span class="status-tag progress">🛠️ In Progress</span>
+                <h3>Duke Bank LTD</h3>
+                <div class="project-tech">Flutter / MongoDB Atlas / Node.js</div>
+                <p>A complete digital banking ecosystem integrating traditional corporate banking features with cryptocurrency tracking and microservice architecture.</p>
+                
+                <div class="arch-display" id="bank-arch-drawer">
+                    <div class="arch-title">Ecosystem Data Flow Topology</div>
+                    <div class="arch-node-flow">
+                        <div>[Client UI] ➔ Flutter Framework App</div>
+                        <div>[Gate Layer] ➔ Express Gateway Middleware</div>
+                        <div>[Data Store] ➔ Shared Shards (MongoDB Atlas Cluster)</div>
+                        <div>[Node Core] ➔ Execution Kernel Layer</div>
+                    </div>
+                </div>
+
+                <div class="project-links">
+                    <button class="btn-project" onclick="toggleArchitecture()">Toggle System Topology Map</button>
+                    <a href="#" class="btn-project">View Wireframe Metrics</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <span class="status-tag progress">🛠️ In Progress</span>
+                <h3>DBK Coin Ecosystem</h3>
+                <div class="project-tech">Solidity / Hardhat / Web3.js</div>
+                <p>Developing a decentralized utility token stack with automated liquidity provisioning and a custom staking protocol for the DBK ecosystem.</p>
+                
+                <!-- Mini Wallet Display -->
+                <div class="wallet-mini-display">
+                    <small>MINED BALANCE</small>
+                    <div><span id="wallet-balance-card">0.0000</span> <small>DBK</small></div>
+                </div>
+
+                <!-- DBK Live Price Ticker -->
+                <div class="dbk-price-ticker">
+                    <span class="ticker-label">DBK/USD:</span>
+                    <span class="ticker-value" id="dbk-price">$0.0425</span>
+                    <span class="ticker-change" id="dbk-change">+0.00%</span>
+                </div>
+
+                <!-- DBK Crypto Stack Diagram -->
+                <div class="dbk-stack-diagram">
+                    <div class="stack-node">
+                        <span class="node-label">Integration Layer</span>
+                        <small>DeFi Staking & Yield</small>
+                    </div>
+                    <div class="stack-connector"></div>
+                    <div class="stack-node highlight">
+                        <span class="node-label">DBK Token Layer</span>
+                        <small>ERC-20 Smart Contract</small>
+                    </div>
+                    <div class="stack-connector"></div>
+                    <div class="stack-node">
+                        <span class="node-label">Protocol Layer</span>
+                        <small>EVM Compatible Ledger</small>
+                    </div>
+                </div>
+
+                <div class="project-links">
+                    <button class="btn-project" onclick="openMiningModal()" style="border-color: var(--terminal-green); color: var(--terminal-green);">Launch Mining Console</button>
+                    <a href="#" class="btn-project">Review Smart Contract</a>
+                    <a href="#" class="btn-project">Tokenomics Whitepaper</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <span class="status-tag live">✓ Active</span>
+                <h3>Algorithmic Forex Bot Ecosystem</h3>
+                <div class="project-tech">MQL5 / Algorithmic Logic</div>
+                <p>Advanced Expert Advisors designed for automation, implementing precise market execution strategies. Built to optimize entries for retail traders.</p>
+                
+                <div class="mt5-status-panel">
+                    <div class="status-row">
+                        <span>Engine Connection:</span>
+                        <span class="status-value"><span class="pulse-dot"></span>ACTIVE</span>
+                    </div>
+                    <div class="status-row">
+                        <span>Active Strategy:</span>
+                        <span class="status-value" style="color: var(--accent-cyan);">RSI Momentum & FVG</span>
+                    </div>
+                    <div class="status-row">
+                        <span>Broker Latency:</span>
+                        <span class="status-value" id="latency-val">14.2 ms</span>
+                    </div>
+                </div>
+
+                <div class="project-links">
+                    <a href="#" class="btn-project">View EA Backtest Rules</a>
+                    <a href="#" class="btn-project">Trading Journal Logs</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <span class="status-tag live">✓ Live Deployment</span>
+                <h3>Corporate Web Portals</h3>
+                <div class="project-tech">HTML5 / CSS3 / JavaScript</div>
+                <p>Premium, highly optimized corporate web portal built for Utilitz Associates engineering firm, featuring modern asset loading, and client-facing interfaces.</p>
+                <div class="project-links">
+                    <a href="https://utilitzassociateengineering.netlify.app" target="_blank" class="btn-project" style="border-color: #4facfe; color: #4facfe;">Launch Live Web Portal ↗️</a>
+                    <a href="#" class="btn-project">View Component Architecture</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="utility-section">
+            <div class="utility-title">🧮 Enterprise Execution: Risk & Lot Size Engine</div>
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Account Balance ($)</label>
+                    <input type="number" id="calc-balance" value="10000" oninput="calculateLotSize()">
+                </div>
+                <div class="input-group">
+                    <label>Risk Percentage (%)</label>
+                    <input type="number" id="calc-risk" value="1" step="0.1" oninput="calculateLotSize()">
+                </div>
+                <div class="input-group">
+                    <label>Stop Loss (Pips)</label>
+                    <input type="number" id="calc-sl" value="20" oninput="calculateLotSize()">
+                </div>
+                <div class="calc-result-box">
+                    <div class="result-label">Recommended Lot Size</div>
+                    <div class="result-value" id="calc-result">0.50</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DBK Mining Console -->
+    <div id="mining-modal" class="payment-modal">
+        <div class="modal-overlay" onclick="closeMiningModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeMiningModal()">&times;</button>
+            <h3 style="margin-bottom: 0.5rem;">DBK Mining Engine</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Decentralized minting protocol active.</p>
+            
+            <div class="mining-details" style="margin-top: 1.5rem;">
+                <div class="mining-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Wallet Balance</span>
+                        <span class="stat-value" id="wallet-balance-modal">0.000000</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Hashrate</span>
+                        <span class="stat-value" id="hashrate-val">0.00 MH/s</span>
+                    </div>
+                </div>
+                
+                <button id="mining-toggle-btn" class="btn btn-primary" style="width: 100%; border: 1px solid var(--terminal-green); background: transparent; color: var(--terminal-green);" onclick="toggleMining()">START MINING</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DUKE BANK LIVE FINTECH INTEGRATION -->
+    <section class="bank-system-section" id="bank-ecosystem" style="max-width: 1200px; margin: 6rem auto 2rem auto; padding: 0 5%;">
+        <h2 class="section-title" style="margin-bottom: 2rem;">LIVE FINTECH INTEGRATION</h2>
+        <div class="bank-wrapper" style="background-color: var(--bg-dark); border: 1px solid rgba(79, 172, 254, 0.2); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.6);">
+            <div class="bank-banner" style="background: linear-gradient(135deg, var(--bg-card), var(--bg-dark)); padding: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+                <div class="bank-title-area">
+                    <h2 style="font-size: 2rem; font-weight: 800; letter-spacing: 1px; color: #fff;">Duke Bank Limited</h2>
+                    <p style="color: var(--accent-blue); font-weight: 600; font-size: 0.9rem; margin-top: 0.2rem;">Core Web Architecture Portal v1.0.4</p>
+                </div>
+                <div class="bank-badge" style="background: rgba(0, 242, 254, 0.1); border: 1px solid var(--accent-blue); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700; color: var(--accent-blue);">⚡ Functional Local Storage Instance</div>
+            </div>
+
+            <div class="bank-interface" style="padding: 3rem; min-height: 400px;">
+                
+                <div class="auth-container" id="bank-auth-subsystem" style="max-width: 450px; margin: 0 auto;">
+                    <div class="auth-tabs" style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">
+                        <button class="auth-tab-btn active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+                        <button class="auth-tab-btn" id="tab-register" onclick="switchAuthTab('register')">Create Account</button>
+                    </div>
+
+                    <div id="form-login-wrapper">
+                        <form class="auth-form" onsubmit="handleBankLogin(event)" style="display: flex; flex-direction: column; gap: 1.2rem; background: var(--bg-card); padding: 2rem; border-radius: 15px;">
+                            <input type="email" class="bank-input" id="login-email" placeholder="Enter Account Email" required>
+                            <input type="password" class="bank-input" id="login-pass" placeholder="Enter Password" required>
+                            <button type="submit" class="bank-btn">Access Secure Dashboard</button>
+                        </form>
+                        <div class="bank-msg" id="login-error" style="color: var(--error-red); font-size: 0.85rem; text-align: center; margin-top: 0.5rem; font-weight: 600;"></div>
+                    </div>
+
+                    <div id="form-register-wrapper" style="display: none;">
+                        <form class="auth-form" onsubmit="handleBankRegister(event)" style="display: flex; flex-direction: column; gap: 1.2rem;">
+                            <input type="text" class="bank-input" id="reg-name" placeholder="Full Legal Name" required>
+                            <input type="email" class="bank-input" id="reg-email" placeholder="Preferred Email Address" required>
+                            <input type="password" class="bank-input" id="reg-pass" placeholder="Create Secure Access Password" required>
+                            <button type="submit" class="bank-btn">Provision Account Number</button>
+                        </form>
+                        <div class="bank-msg" id="reg-status" style="color: var(--success-green); font-size: 0.85rem; text-align: center; margin-top: 0.5rem; font-weight: 600;"></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel" id="bank-dashboard-subsystem" style="display: none;">
+                    <div class="dash-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                        <div class="user-welcome">
+                            <h3 id="dash-user-name" style="font-size: 1.5rem; font-weight: 800;">Welcome Back, User</h3>
+                            <p style="color: var(--text-muted); font-size: 0.85rem; font-family: monospace;">ACC NUM: <span id="dash-account-num" style="color: var(--accent-cyan);">DB-000000</span></p>
+                        </div>
+                        <button class="logout-btn" onclick="handleBankLogout()" style="padding: 0.5rem 1.2rem; background: transparent; border: 1px solid var(--error-red); color: var(--error-red); border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.8rem;">Terminate Session</button>
+                    </div>
+
+                    <div class="dash-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                        <div class="balance-card" style="background: linear-gradient(135deg, var(--bg-card), var(--bg-dark)); border: 1px solid rgba(255,255,255,0.03); border-radius: 16px; padding: 2rem; display: flex; flex-direction: column; justify-content: center; box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.05);">
+                            <div class="bal-label" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: bold;">Available Ledger Balance</div>
+                            <div class="bal-amount" style="font-size: 3rem; font-weight: 800; color: #fff; margin: 0.5rem 0; font-family: monospace;">$<span id="dash-balance-display">0.00</span></div>
+                            <div class="status-row" style="margin-top: 1rem; font-size: 0.8rem; display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-muted);">Secured Node String:</span>
+                                <span style="color: var(--terminal-green); font-family: monospace;">SHA-256 AES Active</span>
+                            </div>
+                        </div>
+
+                        <div class="action-card" style="background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.03); border-radius: 16px; padding: 2rem;">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: var(--accent-cyan);">Execute Immediate Node Deposit</h4>
+                            <form class="auth-form" onsubmit="handleBankDeposit(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <div class="input-group">
+                                    <input type="number" class="bank-input" id="deposit-amount" placeholder="Amount to Deposit ($)" min="1" step="0.01" required>
+                                </div>
+                                <button type="submit" class="bank-btn" style="padding: 0.8rem;">Commit Capital Transfer</button>
+                            </form>
+                            <div class="bank-msg" id="deposit-status" style="color: var(--success-green); text-align: left;"></div>
+                        </div>
+                    </div>
+
+                    <div class="ledger-container" style="margin-top: 2rem; background-color: var(--bg-dark); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.02);">
+                        <h5 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px;">Account Transaction Audit Trail</h5>
+                        <ul class="ledger-list" id="dash-ledger-output" style="list-style: none; display: flex; flex-direction: column; gap: 0.8rem; max-height: 150px; overflow-y: auto;">
+                            <!-- Ledgers injected by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Duke. All architectural rights reserved.</p>
+        <p>contact@gmail.com</p>
+    </footer>
+
+    <script>
+        // 1. Hero Section Terminal Sequence
+        const terminalLines = [
+            { text: "duke@engine:~$ initialize --profile", type: "cmd" },
+            { text: "Loading core developer environment...", type: "text" },
+            { text: "✔️ Verification: University of Calabar [SE-200L]", type: "success" },
+            { text: "duke@engine:~$ fetch --tech-stack", type: "cmd" },
+            { text: "» Core Frameworks: Flutter, Node.js", type: "text" },
+            { text: "» Database Systems: MongoDB Atlas", type: "text" },
+            { text: "» Trading Engines: MQL5 Algorithmic Suite", type: "text" },
+            { text: "✔️ Status: Systems operational. Ready to compile.", type: "success" }
+        ];
+
+        let lineIndex = 0;
+
+        async function typeWriter(text, element) {
+            for (const char of text) {
+                element.textContent += char;
+                await new Promise(resolve => setTimeout(resolve, 15));
+            }
+        }
+
+        async function printTerminalLine() {
+            const outputContainer = document.getElementById("terminal-output");
+            if (outputContainer && lineIndex < terminalLines.length) {
+                const lineData = terminalLines[lineIndex];
+                const lineElement = document.createElement("div");
+                lineElement.className = "terminal-line";
+                if (lineData.type === "cmd") lineElement.classList.add("terminal-cmd");
+                else if (lineData.type === "success") lineElement.classList.add("terminal-success");
+                outputContainer.appendChild(lineElement);
+                await typeWriter(lineData.text, lineElement);
+                lineIndex++;
+                setTimeout(printTerminalLine, lineData.type === "cmd" ? 600 : 300);
+            }
+        }
+
+        // 2. Fluctuating Broker Latency Simulator
+        function simulateLatency() {
+            const baseLatency = 12.0;
+            const fluctuation = (Math.random() * 4).toFixed(1);
+            const finalLatency = (parseFloat(baseLatency) + parseFloat(fluctuation)).toFixed(1);
+            const latencyElement = document.getElementById("latency-val");
+            if (latencyElement) {
+                latencyElement.textContent = `${finalLatency} ms`;
+            }
+        }
+        setInterval(simulateLatency, 2500);
+
+        // 3. System Architecture Switcher Logic
+        function toggleArchitecture() {
+            const drawer = document.getElementById("bank-arch-drawer");
+            const isHidden = window.getComputedStyle(drawer).display === "none";
+            drawer.style.display = isHidden ? "block" : "none";
+        }
+
+        // 4. Forex Risk Math Calculator Engine
+        function calculateLotSize() {
+            const balance = parseFloat(document.getElementById("calc-balance").value) || 0;
+            const riskPercent = parseFloat(document.getElementById("calc-risk").value) || 0;
+            const stopLoss = parseFloat(document.getElementById("calc-sl").value) || 0;
+            const resultBox = document.getElementById("calc-result");
+
+            if (balance <= 0 || riskPercent <= 0 || stopLoss <= 0) {
+                resultBox.textContent = "0.00";
+                return;
+            }
+
+            // Standard calculation formula for Standard Lots on currency pairs (Assuming $10 per pip per standard lot)
+            const cashRisk = balance * (riskPercent / 100);
+            const standardLotSize = cashRisk / (stopLoss * 10);
+            
+            resultBox.textContent = standardLotSize.toFixed(2);
+        }
+
+        // 5. DBK Live Price Simulator
+        let dbkPrice = 0.0425;
+        function updateDBKPrice() {
+            const priceElement = document.getElementById("dbk-price");
+            const changeElement = document.getElementById("dbk-change");
+            if (!priceElement || !changeElement) return;
+
+            const change = (Math.random() * 0.002) - 0.001;
+            dbkPrice += change;
+            if (dbkPrice < 0.001) dbkPrice = 0.001;
+
+            const percent = ((change / (dbkPrice - change)) * 100).toFixed(2);
+            priceElement.textContent = `$${dbkPrice.toFixed(4)}`;
+            changeElement.textContent = `${change >= 0 ? '+' : ''}${percent}%`;
+            changeElement.className = `ticker-change ${change >= 0 ? 'up' : 'down'}`;
+        }
+        setInterval(updateDBKPrice, 3000);
+
+        // 6. Mining Engine Logic
+        let walletBalance = parseFloat(localStorage.getItem('dbk_mined_balance')) || 0;
+        let isMining = false;
+        let miningInterval;
+
+        function openMiningModal() {
+            document.getElementById("mining-modal").classList.add("active");
+            document.body.style.overflow = "hidden";
+            updateMiningUI();
+        }
+
+        function closeMiningModal() {
+            document.getElementById("mining-modal").classList.remove("active");
+            document.body.style.overflow = "auto";
+        }
+
+        function toggleMining() {
+            const btn = document.getElementById("mining-toggle-btn");
+            isMining = !isMining;
+            if (isMining) {
+                btn.textContent = "STOP ENGINE";
+                btn.style.borderColor = "var(--error-red)";
+                btn.style.color = "var(--error-red)";
+                miningInterval = setInterval(() => {
+                    const hr = (Math.random() * 30 + 15).toFixed(2);
+                    document.getElementById("hashrate-val").textContent = `${hr} MH/s`;
+                    walletBalance += (hr / 1000000) * (Math.random() + 0.5);
+                    updateMiningUI();
+                    localStorage.setItem('dbk_mined_balance', walletBalance);
+                }, 1000);
+            } else {
+                btn.textContent = "START MINING";
+                btn.style.borderColor = "var(--terminal-green)";
+                btn.style.color = "var(--terminal-green)";
+                document.getElementById("hashrate-val").textContent = "0.00 MH/s";
+                clearInterval(miningInterval);
+            }
+        }
+
+        function updateMiningUI() {
+            document.getElementById("wallet-balance-modal").textContent = walletBalance.toFixed(6);
+            document.getElementById("wallet-balance-card").textContent = walletBalance.toFixed(4);
+        }
+
+        // 7. Duke Bank Portal Logic
+        let bankBalance = parseFloat(localStorage.getItem('duke_bank_balance')) || 24500.50;
+        let transactions = JSON.parse(localStorage.getItem('duke_bank_transactions')) || [
+            { desc: "Server Maintenance - Node Cluster", date: "2023-10-24", amt: -450.00, type: "debit" },
+            { desc: "Incoming Wire - Utilitz Associate", date: "2023-10-22", amt: 12500.00, type: "credit" }
+        ];
+
+        function openBankPortal() {
+            document.getElementById("bank-portal-modal").classList.add("active");
+            document.body.style.overflow = "hidden";
+            updateBankUI();
+        }
+
+        function closeBankPortal() {
+            document.getElementById("bank-portal-modal").classList.remove("active");
+            document.body.style.overflow = "auto";
+        }
+
+        function updateBankUI() {
+            const balDisplay = document.getElementById("bank-balance-display");
+            const dbkDisplay = document.getElementById("bank-dbk-display");
+            const logContainer = document.getElementById("transaction-items");
+
+            if (balDisplay) balDisplay.textContent = bankBalance.toLocaleString(undefined, {minimumFractionDigits: 2});
+            if (dbkDisplay) dbkDisplay.textContent = walletBalance.toFixed(4);
+
+            if (logContainer) {
+                logContainer.innerHTML = '';
+                transactions.slice().reverse().forEach(tx => {
+                    const item = document.createElement("div");
+                    item.className = "log-item";
+                    item.innerHTML = `
+                        <div class="log-info">
+                            <h4>${tx.desc}</h4>
+                            <span>${tx.date}</span>
+                        </div>
+                        <div class="log-amount ${tx.type}">${tx.amt >= 0 ? '+' : ''}${tx.amt.toFixed(2)}</div>
+                    `;
+                    logContainer.appendChild(item);
+                });
+            }
+            renderBalanceGraph();
+        }
+
+        function renderBalanceGraph() {
+            const graph = document.getElementById("bank-graph");
+            if (!graph) return;
+            graph.innerHTML = '';
+            const points = [18000, 21000, 19500, 23000, 20500, 22000, bankBalance];
+            const max = Math.max(...points);
+            points.forEach(p => {
+                const bar = document.createElement("div");
+                bar.className = "graph-bar";
+                bar.style.height = `${(p / max) * 100}%`;
+                graph.appendChild(bar);
+            });
+        }
+
+        function executeTransfer() {
+            const accInput = document.getElementById("transfer-acc");
+            const amtInput = document.getElementById("transfer-amt");
+            const amount = parseFloat(amtInput.value);
+            if (!accInput.value || isNaN(amount) || amount <= 0 || amount > bankBalance) {
+                alert("Invalid account or insufficient funds.");
+                return;
+            }
+            bankBalance -= amount;
+            transactions.push({
+                desc: `Transfer to ACC: ${accInput.value.slice(-4)}`,
+                date: new Date().toISOString().split('T')[0],
+                amt: -amount,
+                type: "debit"
+            });
+            saveAndUpdateBank();
+            accInput.value = ''; amtInput.value = '';
+            alert("Transfer Authorized.");
+        }
+
+        function executeDeposit() {
+            const amtInput = document.getElementById("deposit-amt");
+            const amount = parseFloat(amtInput.value);
+            if (isNaN(amount) || amount <= 0) {
+                alert("Invalid amount.");
+                return;
+            }
+            bankBalance += amount;
+            transactions.push({
+                desc: "Quick Capital Injection",
+                date: new Date().toISOString().split('T')[0],
+                amt: amount,
+                type: "credit"
+            });
+            saveAndUpdateBank();
+            amtInput.value = '';
+        }
+
+        function saveAndUpdateBank() {
+            localStorage.setItem('duke_bank_balance', bankBalance);
+            localStorage.setItem('duke_bank_transactions', JSON.stringify(transactions));
+            updateBankUI();
+        }
+
+        // Initialize sequences on loading window asset tree
+        window.addEventListener("DOMContentLoaded", () => {
+            setTimeout(printTerminalLine, 500);
+            calculateLotSize();
+            updateDBKPrice();
+            updateMiningUI();
+            renderBankDashboard();
+        });
+    </script>
+</body>
+</html>
